@@ -17,7 +17,7 @@ export default function SustainabilityPage() {
     {
       title: 'Traceability & Crop Integrity',
       description:
-        'Every lot of cashew nuts, ginger, sesame seeds, shea products, almonds, walnuts, and charcoal is tracked from sourcing origin through export preparation.',
+        'Every lot of cocoa beans, cocoa powder, cashew nuts, ginger, sesame seeds, shea products, almonds, walnuts, and charcoal is tracked from sourcing origin through export preparation.',
       icon: ShieldCheck,
     },
     {

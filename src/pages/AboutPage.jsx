@@ -59,7 +59,7 @@ export default function AboutPage() {
               {[
                 'Direct farmer partnerships across major Nigerian crop belts',
                 'Careful agricultural processing, cleaning, and moisture control',
-                'Bulk and containerized exports of cashew nuts, shea oil, shea butter, almonds, ginger, sesame, walnuts, and charcoal',
+                'Bulk and containerized exports of cocoa beans, cocoa powder, cashew nuts, shea oil, shea butter, almonds, ginger, sesame, walnuts, and charcoal',
                 'International agricultural supply and dependable port logistics',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">

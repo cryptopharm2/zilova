@@ -81,7 +81,7 @@ export default function ServicesPage() {
                     Agricultural Commodity Exports
                   </h3>
                   <p className="text-sm text-slate-700 mt-1 max-w-2xl">
-                    Orenol Investment Limited also exports cashew nuts, shea oil, shea butter, almond seeds, ginger, sesame seeds, walnuts, and charcoal—alongside Zilova Nigeria Limited’s dedicated agricultural operations.
+                    Orenol Investment Limited also exports cocoa beans, cocoa powder, cashew nuts, shea oil, shea butter, almond seeds, ginger, sesame seeds, walnuts, and charcoal—alongside Zilova Nigeria Limited’s dedicated agricultural operations.
                   </p>
                 </div>
               </div>

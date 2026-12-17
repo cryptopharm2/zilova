@@ -57,7 +57,7 @@ export default function CompaniesPage() {
                       {[
                         'Agricultural produce sourcing & farmer partnerships',
                         'Agricultural processing & export preparation',
-                        'Cashew nuts, shea oil & shea butter exports',
+                        'Cocoa beans, cocoa powder, cashew nuts, shea oil & shea butter exports',
                         'Almond seeds, ginger, sesame seeds, walnuts & charcoal',
                         'International agricultural supply and logistics',
                       ].map((item) => (

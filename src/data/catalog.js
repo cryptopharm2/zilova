@@ -10,9 +10,53 @@ export const MEDIA_ASSETS = {
   sheaButterOil: '/src/assets/images/product_shea_butter_oil_1797517463577.jpg',
   gingerSesame: '/src/assets/images/product_ginger_sesame_1797517463179.jpg',
   exportCargoPort: '/src/assets/images/export_cargo_port_1797517466690.jpg',
+  cocoaBeans: '/src/assets/images/product_cocoa_beans_1797523888321.jpg',
+  cocoaPowder: '/src/assets/images/product_cocoa_powder_1797523888186.jpg',
 };
 
 export const AGRICULTURAL_PRODUCTS = [
+  {
+    slug: 'cocoa-beans',
+    name: 'Cocoa Beans',
+    category: 'Cocoa & Confectionery',
+    shortDescription:
+      'Well-fermented, sun-dried Nigerian Grade 1 cocoa beans sorted for consistent bean count, rich chocolate aroma, and export moisture stability.',
+    fullDescription:
+      'Sourced from leading cocoa-producing belt cooperatives across Nigeria, our cocoa beans undergo controlled fermentation, sun-drying, and physical cut-test inspection before bagging. Supplied in bulk and containerized shipments for international chocolate makers, cocoa grinders, and confectionery processors.',
+    image: MEDIA_ASSETS.cocoaBeans,
+    imagePosition: 'object-center',
+    exportForms: ['Main-Crop Fermented Dried Cocoa Beans', 'Light-Crop Export Cocoa Beans'],
+    packaging: '62.5 kg food-grade jute export sacks in ventilated 20ft / 40ft container loads',
+    supplyMode: 'Bulk & Containerized Shipments',
+    origin: 'Nigeria',
+    offeredBy: 'Zilova Nigeria Limited & Orenol Investment Limited',
+    applications: [
+      'Chocolate liquor, cocoa butter & cocoa cake processing',
+      'Bean-to-bar craft chocolate and global confectionery manufacturing',
+      'Industrial cocoa grinding and commodity trade supply',
+    ],
+  },
+  {
+    slug: 'cocoa-powder',
+    name: 'Cocoa Powder',
+    category: 'Cocoa & Confectionery',
+    shortDescription:
+      'Fine, rich natural and alkalized Nigerian cocoa powder milled for bakery, beverage, and commercial food formulation.',
+    fullDescription:
+      'Processed from select Nigerian cocoa beans, our export cocoa powder delivers dependable color depth, smooth solubility, and controlled fat percentage. Prepared under strict food-safety handling and packed in moisture-barrier export bags for bakeries, beverage blenders, and food manufacturers.',
+    image: MEDIA_ASSETS.cocoaPowder,
+    imagePosition: 'object-center',
+    exportForms: ['Natural Cocoa Powder (10–12% Fat)', 'Alkalized / Dutched Export Cocoa Powder'],
+    packaging: '25 kg multi-wall kraft bags with food-grade inner poly liners on export pallets',
+    supplyMode: 'Bulk & Containerized Shipments',
+    origin: 'Nigeria',
+    offeredBy: 'Zilova Nigeria Limited & Orenol Investment Limited',
+    applications: [
+      'Commercial baking, cakes, biscuits & chocolate coatings',
+      'Instant cocoa beverages, dairy drinks & dessert mixes',
+      'Confectionery fillings, ice cream & foodservice distribution',
+    ],
+  },
   {
     slug: 'cashew-nuts',
     name: 'Cashew Nuts',
@@ -382,7 +426,7 @@ export const WORKFLOW_STEPS = [
 
 export const ORENOL_STORY_PARAGRAPHS = [
   'Orenol Investment Limited connects the heart of African agriculture to tables in Europe and communities across Sub-Saharan Africa.',
-  'We specialize in the export of premium farm and agricultural produce: Cashew Nuts, Shea Oil & Butter, Almond Seeds, Ginger, Sesame Seeds, Walnuts, Charcoal, and more.',
+  'We specialize in the export of premium farm and agricultural produce: Cocoa Beans, Cocoa Powder, Cashew Nuts, Shea Oil & Butter, Almond Seeds, Ginger, Sesame Seeds, Walnuts, Charcoal, and more.',
   'Every product is carefully sourced from trusted farmers, processed to meet international standards, and shipped with a focus on quality, consistency, and traceability.',
   "But for us, it's more than trade.",
   'We believe in growing more than crops. We grow opportunities for farmers, strengthen food supply chains, and proudly put African produce on the world map.',

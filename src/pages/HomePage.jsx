@@ -14,7 +14,7 @@ import {
 
 export default function HomePage() {
   const featuredProducts = AGRICULTURAL_PRODUCTS.filter((p) =>
-    ['cashew-nuts', 'shea-butter', 'ginger', 'sesame-seeds'].includes(p.slug)
+    ['cocoa-beans', 'cocoa-powder', 'cashew-nuts', 'shea-butter'].includes(p.slug)
   );
 
   const zilovaPartnerBenefits = WHY_PARTNER_ITEMS.filter(
@@ -30,7 +30,7 @@ export default function HomePage() {
     <div>
       <PageMeta
         title="Zilova Nigeria Limited (RC 1479488) | Agricultural Sourcing, Processing & Commodity Exports"
-        description="Zilova Nigeria Limited connects Nigerian agricultural excellence to global markets—specializing in cashew nuts, shea oil, shea butter, almond seeds, ginger, sesame seeds, walnuts, and charcoal."
+        description="Zilova Nigeria Limited connects Nigerian agricultural excellence to global markets—specializing in cocoa beans, cocoa powder, cashew nuts, shea oil, shea butter, almond seeds, ginger, sesame seeds, walnuts, and charcoal."
       />
 
       {/* 1. HERO SECTION */}
@@ -152,14 +152,14 @@ export default function HomePage() {
                 Premium African Agricultural Products
               </h2>
               <p className="mt-3 text-base sm:text-lg text-slate-600">
-                A preview of our core commodities prepared in bulk and containerized shipments. Visit the Products page to explore all eight export commodities and specifications.
+                A preview of our core commodities—led by Cocoa Beans and Cocoa Powder—prepared in bulk and containerized shipments. Visit the Products page to explore all ten export commodities.
               </p>
             </div>
             <Link
               to="/products"
               className="inline-flex items-center gap-2 rounded-full bg-[#D9231E] hover:bg-[#0B3B1E] text-white font-semibold px-6 py-3 text-sm whitespace-nowrap shrink-0 transition-colors"
             >
-              <span>View All 8 Products</span>
+              <span>View All 10 Products</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </Reveal>
@@ -226,7 +226,7 @@ export default function HomePage() {
               <div className="grid grid-cols-3 gap-3 pt-2">
                 <div className="rounded-2xl bg-white/10 p-4 text-center">
                   <div className="font-display text-2xl font-bold text-white">
-                    <AnimatedCounter target={8} />
+                    <AnimatedCounter target={10} />
                   </div>
                   <div className="text-[11px] text-emerald-100 mt-1">Commodities</div>
                 </div>

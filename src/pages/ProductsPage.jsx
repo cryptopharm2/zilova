@@ -12,6 +12,7 @@ export default function ProductsPage() {
 
   const categories = [
     'All',
+    'Cocoa & Confectionery',
     'Tree Nuts & Kernels',
     'Natural Oils & Extracts',
     'Spices & Botanicals',
@@ -28,7 +29,7 @@ export default function ProductsPage() {
     <div>
       <PageMeta
         title="Agricultural Products | Zilova Nigeria Limited"
-        description="Explore Nigerian agricultural commodities exported by Zilova Nigeria Limited: Cashew Nuts, Shea Oil, Shea Butter, Almond Seeds, Ginger, Sesame Seeds, Walnuts, and Charcoal."
+        description="Explore Nigerian agricultural commodities exported by Zilova Nigeria Limited: Cocoa Beans, Cocoa Powder, Cashew Nuts, Shea Oil, Shea Butter, Almond Seeds, Ginger, Sesame Seeds, Walnuts, and Charcoal."
       />
 
       <PageBanner
