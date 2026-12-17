@@ -24,12 +24,15 @@ function ScrollToTop() {
 }
 
 function AppShell() {
+  const { pathname } = useLocation();
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#17212F]">
       <ScrollToTop />
       <Navbar hasHeroOverlay={true} />
-      <main className="flex-1">
-        <Routes>
+      <main className="flex-1" key={pathname}>
+        <div className="page-transition">
+          <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/companies" element={<CompaniesPage />} />
@@ -44,8 +47,9 @@ function AppShell() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </div>
       </main>
       <Footer />
     </div>

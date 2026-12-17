@@ -2,8 +2,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, Check, PackageCheck, Shield, Sprout } from 'lucide-react';
 import PageMeta from '../components/PageMeta.jsx';
 import MediaFrame from '../components/MediaFrame.jsx';
-import GlobalReachVisual from '../components/GlobalReachVisual.jsx';
-import ContactFormSection from '../components/ContactFormSection.jsx';
 import { DynamicIcon } from '../components/Icons.jsx';
 import { AnimatedCounter, Reveal } from '../components/Reveal.jsx';
 import { COMPANY_CONFIG } from '../config/companies.js';
@@ -15,6 +13,10 @@ import {
 } from '../data/catalog.js';
 
 export default function HomePage() {
+  const featuredProducts = AGRICULTURAL_PRODUCTS.filter((p) =>
+    ['cashew-nuts', 'shea-butter', 'ginger', 'sesame-seeds'].includes(p.slug)
+  );
+
   const zilovaPartnerBenefits = WHY_PARTNER_ITEMS.filter(
     (item) => item.title !== 'Diversified Expertise'
   ).concat({
@@ -79,7 +81,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. ZILOVA AGRICULTURAL INTRODUCTION */}
+      {/* 2. EXECUTIVE OVERVIEW -> LINKS TO /about & /sustainability */}
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
@@ -120,17 +122,17 @@ export default function HomePage() {
               </ul>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
-                  to="/companies/zilova"
+                  to="/about"
                   className="inline-flex items-center gap-2 rounded-full bg-[#0B3B1E] hover:bg-[#14532D] text-white font-semibold px-7 py-3.5 text-sm transition-colors"
                 >
-                  <span>Explore Zilova Operations</span>
+                  <span>Read Full About Us Page</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/sustainability"
                   className="inline-flex items-center gap-2 rounded-full border border-emerald-950/20 text-[#0B3B1E] hover:bg-[#F4F9F6] font-semibold px-6 py-3.5 text-sm transition-colors"
                 >
-                  <span>Our Farmer Partnerships</span>
+                  <span>Explore Our Impact</span>
                 </Link>
               </div>
             </Reveal>
@@ -138,32 +140,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. AGRICULTURAL PRODUCTS SECTION */}
+      {/* 3. FEATURED AGRICULTURAL PRODUCTS PREVIEW -> FULL CATALOG AT /products */}
       <section className="py-20 lg:py-24 bg-[#F4F9F6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <div className="text-xs font-semibold text-[#D9231E] mb-2">
-                Export Commodities
+                Featured Export Commodities
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B3B1E] text-balance">
                 Premium African Agricultural Products
               </h2>
               <p className="mt-3 text-base sm:text-lg text-slate-600">
-                Quality produce, responsibly sourced by Zilova Nigeria Limited and prepared in bulk and containerized shipments for international markets.
+                A preview of our core commodities prepared in bulk and containerized shipments. Visit the Products page to explore all eight export commodities and specifications.
               </p>
             </div>
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B3B1E] hover:text-[#D9231E] whitespace-nowrap shrink-0 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#D9231E] hover:bg-[#0B3B1E] text-white font-semibold px-6 py-3 text-sm whitespace-nowrap shrink-0 transition-colors"
             >
-              <span>View Full Product Catalog</span>
+              <span>View All 8 Products</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {AGRICULTURAL_PRODUCTS.map((product, idx) => (
+            {featuredProducts.map((product, idx) => (
               <Reveal key={product.slug} delay={idx * 40}>
                 <article className="group bg-white rounded-3xl border border-emerald-950/10 overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col h-full">
                   <div className="h-48 w-full overflow-hidden">
@@ -195,7 +197,7 @@ export default function HomePage() {
                         to={`/products/${product.slug}`}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D9231E] group-hover:text-[#0B3B1E] transition-colors"
                       >
-                        <span>Learn More</span>
+                        <span>Details</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </Link>
                     </div>
@@ -204,35 +206,10 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-
-          <Reveal className="mt-12">
-            <div className="rounded-3xl bg-white border border-emerald-950/10 p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-sm">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#EAF3EE] text-[#0B3B1E] flex items-center justify-center shrink-0">
-                  <PackageCheck className="w-6 h-6" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0B3B1E]">
-                    Looking for Reliable Agricultural Supply?
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-600 mt-1">
-                    All commodities are available in bulk and containerized shipments for international export.
-                  </p>
-                </div>
-              </div>
-              <Link
-                to="/contact?topic=Bulk+%2F+Containerized+Export+Quote"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D9231E] hover:bg-[#0B3B1E] text-white font-semibold px-7 py-3.5 text-sm transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>Request a Quote</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* 4. WHY PARTNER WITH ZILOVA (FOREST GREEN FEATURE SECTION) */}
+      {/* 4. WHY PARTNER WITH ZILOVA + WORKFLOW SNAPSHOT */}
       <section className="py-20 lg:py-24 bg-gradient-to-br from-[#0B3B1E] via-[#124D29] to-[#072614] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -244,20 +221,34 @@ export default function HomePage() {
                 Built on Trust. Driven by Excellence.
               </h2>
               <p className="text-base text-emerald-50/90 leading-relaxed">
-                International food processors, roasters, and wholesale buyers work with Zilova Nigeria Limited because every export lot is grounded in clean sourcing, strict inspection, and dependable shipping.
+                International food processors, roasters, and wholesale buyers partner with Zilova Nigeria Limited for verified Nigerian origins, clean grading, and dependable export delivery.
               </p>
+              <div className="grid grid-cols-3 gap-3 pt-2">
+                <div className="rounded-2xl bg-white/10 p-4 text-center">
+                  <div className="font-display text-2xl font-bold text-white">
+                    <AnimatedCounter target={8} />
+                  </div>
+                  <div className="text-[11px] text-emerald-100 mt-1">Commodities</div>
+                </div>
+                <div className="rounded-2xl bg-white/10 p-4 text-center">
+                  <div className="font-display text-2xl font-bold text-white">
+                    <AnimatedCounter target={4} />
+                  </div>
+                  <div className="text-[11px] text-emerald-100 mt-1">Export Stages</div>
+                </div>
+                <div className="rounded-2xl bg-white/10 p-4 text-center">
+                  <div className="font-display text-2xl font-bold text-white">100%</div>
+                  <div className="text-[11px] text-emerald-100 mt-1">Agricultural</div>
+                </div>
+              </div>
               <ul className="space-y-3 text-sm text-white/90 pt-2">
                 <li className="flex items-center gap-3">
                   <Shield className="w-4 h-4 text-[#FCA5A5] shrink-0" aria-hidden="true" />
-                  <span>100% dedicated agricultural focus and commodity expertise</span>
+                  <span>Direct farmer partnerships and farm-gate traceability</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <Sprout className="w-4 h-4 text-emerald-300 shrink-0" aria-hidden="true" />
-                  <span>Direct Nigerian origin sourcing with farmer partnership accountability</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <PackageCheck className="w-4 h-4 text-emerald-300 shrink-0" aria-hidden="true" />
-                  <span>Bulk &amp; containerized export readiness for global buyers</span>
+                  <span>Four-stage sourcing, inspection, documentation &amp; shipping</span>
                 </li>
               </ul>
             </Reveal>
@@ -283,42 +274,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. HOW WE WORK & STRUCTURAL HIGHLIGHTS */}
+      {/* 5. HOW WE WORK + MULTI-PAGE PORTAL LINKS */}
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
-            <Reveal>
-              <div className="rounded-2xl bg-[#EAF3EE] p-6 text-center">
-                <div className="font-display text-3xl sm:text-4xl font-bold text-[#0B3B1E]">
-                  <AnimatedCounter target={8} />
-                </div>
-                <div className="mt-1.5 text-xs sm:text-sm font-medium text-slate-700">
-                  Core Agricultural Export Commodities
-                </div>
-              </div>
-            </Reveal>
-            <Reveal delay={60}>
-              <div className="rounded-2xl bg-[#F4F9F6] border border-emerald-950/10 p-6 text-center">
-                <div className="font-display text-3xl sm:text-4xl font-bold text-[#D9231E]">
-                  <AnimatedCounter target={4} />
-                </div>
-                <div className="mt-1.5 text-xs sm:text-sm font-medium text-slate-700">
-                  Verified Export Execution Stages
-                </div>
-              </div>
-            </Reveal>
-            <Reveal delay={120}>
-              <div className="rounded-2xl bg-[#EAF3EE]/70 p-6 text-center">
-                <div className="font-display text-2xl sm:text-3xl font-bold text-[#0B3B1E] font-mono-tabular py-0.5">
-                  {COMPANY_CONFIG.zilova.registrationNumber}
-                </div>
-                <div className="mt-1.5 text-xs sm:text-sm font-medium text-slate-700">
-                  Registered Nigerian Company
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
           <Reveal className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3B1E]">
               How We Work
@@ -328,105 +286,82 @@ export default function HomePage() {
             </p>
           </Reveal>
 
-          <div className="relative">
-            <div
-              className="hidden lg:block absolute top-14 left-16 right-16 h-px bg-emerald-950/15"
-              aria-hidden="true"
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-              {WORKFLOW_STEPS.map((step, idx) => (
-                <Reveal key={step.number} delay={idx * 60}>
-                  <div className="h-full rounded-3xl bg-white border border-emerald-950/10 p-7 shadow-sm hover:shadow-md transition-shadow relative">
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-12 h-12 rounded-2xl bg-[#EAF3EE] text-[#0B3B1E] flex items-center justify-center">
-                        <DynamicIcon name={step.iconName} className="w-5 h-5" />
-                      </div>
-                      <span className="font-mono-tabular text-sm font-semibold text-[#D9231E]">
-                        {step.number}
-                      </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            {WORKFLOW_STEPS.map((step, idx) => (
+              <Reveal key={step.number} delay={idx * 60}>
+                <div className="h-full rounded-3xl bg-[#F4F9F6] border border-emerald-950/10 p-7">
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-12 h-12 rounded-2xl bg-white text-[#0B3B1E] flex items-center justify-center shadow-xs">
+                      <DynamicIcon name={step.iconName} className="w-5 h-5" />
                     </div>
-                    <h3 className="font-display text-lg font-bold text-[#0B3B1E]">
-                      {step.number} – {step.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                      {step.description}
-                    </p>
+                    <span className="font-mono-tabular text-sm font-semibold text-[#D9231E]">
+                      {step.number}
+                    </span>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. STANDALONE DEDICATED PORTAL CALLOUT FOR ORENOL INVESTMENT LIMITED */}
-      <section className="py-16 bg-[#F4F9F6]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="rounded-3xl bg-[#092D57] text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-              <div className="max-w-2xl space-y-3">
-                <div className="inline-flex items-center gap-2 text-xs font-medium text-[#EAF5FF]/90">
-                  <Building2 className="w-4 h-4" aria-hidden="true" />
-                  <span>Separate Legal Entity · {COMPANY_CONFIG.orenol.registrationNumber}</span>
+                  <h3 className="font-display text-lg font-bold text-[#0B3B1E]">
+                    {step.number} – {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                    {step.description}
+                  </p>
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                  Looking for Orenol Investment Limited?
-                </h2>
-                <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                  Orenol Investment Limited operates independently as a diversified Nigerian investment and trading company across Import &amp; Export, Agricultural Produce, Solid Minerals, Sports Management, Entertainment, Insurance Brokerage, Engineering, Marketing, and Private Investigation.
-                </p>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* Dedicated Multi-Page Action Split: Export Quote (/contact) & Orenol (/orenol) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <Reveal>
+              <div className="h-full rounded-3xl bg-[#EAF3EE] border border-[#0B3B1E]/15 p-8 sm:p-10 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="w-11 h-11 rounded-2xl bg-[#0B3B1E] text-white flex items-center justify-center mb-4">
+                    <PackageCheck className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-2xl font-bold text-[#0B3B1E]">
+                    Looking for Reliable Agricultural Supply?
+                  </h3>
+                  <p className="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    Request bulk or containerized export quotes, moisture specifications, and shipping schedules directly on our Contact page.
+                  </p>
+                </div>
+                <div>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#D9231E] hover:bg-[#0B3B1E] text-white font-semibold px-7 py-3.5 text-sm transition-colors"
+                  >
+                    <span>Go to Contact Page</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
-              <Link
-                to="/orenol"
-                className="inline-flex items-center gap-2 rounded-full bg-white text-[#092D57] hover:bg-[#EAF5FF] font-semibold px-7 py-3.5 text-sm transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>Visit Orenol Investment Page</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            </Reveal>
 
-      {/* 7. GLOBAL REACH */}
-      <section className="py-20 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl mb-10">
-            <div className="text-xs font-semibold text-[#D9231E] mb-2">
-              Our Global Reach
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B3B1E] text-balance">
-              From African Resources to Global Opportunities.
-            </h2>
-            <p className="mt-3 text-base text-slate-600 leading-relaxed">
-              Anchored in Nigeria, Zilova Nigeria Limited supplies international buyers across Sub-Saharan Africa, Europe, and global trade partnerships with dependable agricultural exports.
-            </p>
-          </Reveal>
-
-          <Reveal>
-            <GlobalReachVisual theme="zilova" />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 8. ZILOVA CONTACT SECTION */}
-      <section className="py-20 lg:py-24 bg-[#F4F9F6]" id="contact">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="text-center max-w-2xl mx-auto mb-12">
-            <div className="text-xs font-semibold text-[#D9231E] mb-2">
-              Agricultural Export Enquiries
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B3B1E]">
-              Connect With Zilova Nigeria Limited
-            </h2>
-            <p className="mt-3 text-base text-slate-600">
-              Request product specifications, bulk availability, or containerized shipping quotes for Nigerian agricultural commodities.
-            </p>
-          </Reveal>
-
-          <Reveal>
-            <ContactFormSection defaultCompany="zilova" lockCompany={true} showMap={false} />
-          </Reveal>
+            <Reveal delay={80}>
+              <div className="h-full rounded-3xl bg-[#092D57] text-white p-8 sm:p-10 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="inline-flex items-center gap-2 text-xs font-medium text-[#EAF5FF]/85 mb-3">
+                    <Building2 className="w-4 h-4" aria-hidden="true" />
+                    <span>Separate Legal Entity · {COMPANY_CONFIG.orenol.registrationNumber}</span>
+                  </div>
+                  <h3 className="font-display text-2xl font-bold text-white">
+                    Orenol Investment Limited
+                  </h3>
+                  <p className="mt-2 text-sm sm:text-base text-slate-200 leading-relaxed">
+                    Visit Orenol’s dedicated page for diversified investments and trading across Solid Minerals, Import &amp; Export, Engineering, Insurance, Sports, Entertainment, Marketing, and Private Investigation.
+                  </p>
+                </div>
+                <div>
+                  <Link
+                    to="/orenol"
+                    className="inline-flex items-center gap-2 rounded-full bg-white text-[#092D57] hover:bg-[#EAF5FF] font-semibold px-7 py-3.5 text-sm transition-colors"
+                  >
+                    <span>Open Orenol Investment Page</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
     </div>
